@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
+# File: ~/bin/sweethome3d-workaround.sh
 #
 # References:
 #   - https://github.com/NixOS/nixpkgs/issues/71752
+#
+# To builds and runs the application in a temporary environment without installing it permanently:
+#   nix run nixpkgs#sweethome3d.application
+#   nix run nixpkgs#sweethome3d.furniture-editor
+#   nix run nixpkgs#sweethome3d.textures-editor
 #
 
 test_start_original() {
@@ -79,8 +85,17 @@ test_start_1() {
   sweethome3d
 }
 
+test_start_1_2() {
+  nix shell nixpkgs#sweethome3d.application nixpkgs#sweethome3d.furniture-editor nixpkgs#sweethome3d.textures-editor
+  export JAVA_TOOL_OPTIONS="-Dcom.eteks.sweethome3d.j3d.useOffScreen3DView=true"
+  sweethome3d
+}
+
 test_start_2() {
   MESA_GL_VERSION_OVERRIDE=3.0 sweethome3d
 }
 
+
 test_start_1
+#test_start_1_2
+
