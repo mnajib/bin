@@ -29,6 +29,7 @@ io_safe_rsync() {
   local flags=("${args[@]:0:${#args[@]}-2}")  # everything before src/des
 
   io_log_info "Running rsync from $src to $des"
-  sudo rsync "${flags[@]}" "$src" "$des"
+  #sudo rsync "${flags[@]}" "$src" "$des"
+  rsync "${flags[@]}" "$src" "$des"
 }
 
